@@ -12,6 +12,7 @@ function Dashboard({ data }) {
   const proposalTokens = proposal.reduce((sum, b) => sum + Number(b.Tokens || 0), 0);
 
   const totalTokens = blogTokens + chatbotTokens + proposalTokens;
+  const maxTokens=Math.max(blogTokens,chatbotTokens,proposalTokens);
 
   return (
     <div className="dashboard">
@@ -90,7 +91,7 @@ function Dashboard({ data }) {
               <div className="tokenBar">
                 <div
                   className="fill blue"
-                  style={{ width: blogTokens / 20 + "%" }}
+                 style={{ width: (blogTokens / maxTokens) * 100 + "%" }}
                 ></div>
               </div>
               <span>{blogTokens}</span>
@@ -101,7 +102,7 @@ function Dashboard({ data }) {
               <div className="tokenBar">
                 <div
                   className="fill pink"
-                  style={{ width: chatbotTokens / 20 + "%" }}
+                  style={{ width: (chatbotTokens / maxTokens) * 100 + "%" }}
                 ></div>
               </div>
               <span>{chatbotTokens}</span>
@@ -112,7 +113,7 @@ function Dashboard({ data }) {
               <div className="tokenBar">
                 <div
                   className="fill green"
-                  style={{ width: proposalTokens / 20 + "%" }}
+                  style={{ width: (proposalTokens / maxTokens) * 100 + "%" }}
                 ></div>
               </div>
               <span>{proposalTokens}</span>
